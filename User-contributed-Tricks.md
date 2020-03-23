@@ -1,4 +1,4 @@
-# Timestamp on Save (@alanz)
+# Timestamp on Save ([@alanz](https://github.com/alanz))
 
 In your emacs configuration, add:
 
