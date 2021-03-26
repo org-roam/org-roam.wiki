@@ -20,7 +20,7 @@ If this does not make sense to you and have no idea how you might go about insta
 
 You can clone the repo, or download its content, and proceed to configuration in the next sections.
 
-For Doom, adding the following to `package.el` and do `doom -sync` should get you V2.
+For Doom, adding the following to =package.el= and do =doom -sync= should get you V2.
 
 #+begin_src emacs-lisp
 (package! org-roam 
@@ -30,7 +30,7 @@ For Doom, adding the following to `package.el` and do `doom -sync` should get yo
 *** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemancs)
 
 It is advised that the all the V1 config be commented out.
-For example, nobiot uses the following set up to manually activate V2. It's not exactly how he does it, as he uses his own enhancement (e.g. `md-roam` to enable Org-roam to recognise Markdown files -- its minimum set of functions works for V2 and available in his repo).
+For example, nobiot uses the following set up to manually activate V2. It's not exactly how he does it, as he uses his own enhancement (e.g. =md-roam= to enable Org-roam to recognise Markdown files -- its minimum set of functions works for V2 and available in his repo).
 #+begin_src emacs-lisp
   (defun my/org-roam-load ()
     (interactive)
@@ -76,34 +76,44 @@ Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
               #'org-roam-unlinked-references-insert-section))
   (org-roam-setup))
 #+end_src
+
+*** Once You Have Done the Initial Configuration
     
+Once you assign an ID to a file/heading, and save, db update should be run automatically.
+
+Once node IDs are stored in the db, you should be able to see a list of the nodes via =org-roam-node-find= (not -files any longer).
+
+To open the backlinks buffer (no longer a side-buffer by default), run =org-roam-buffer= or =org-roam-buffer-toggle= on an ID’ed headline or ID’ed file. 
+
+This should do it for now. 
+
 ** Notable Differences from V1
 
 *** Node, ID, and Links
 
 Org-roam V2 does not recognize file links. It only recognizes files and headings with ID. Use property drawer and specify ID for relevant files and headings -- you can use Org-ID to automatically generate IDs; or alternatively, you can manually type ID. For Org-roam either way works.
 
-*** `org-roam-mode` is no longer a minor mode
+*** =org-roam-mode= is no longer a minor mode
 
-`org-roam-mode` is no longer a minor mode to activate Org-roam. To turn on/off Org-roam, use:
-- `org-roam-setup` (turn  on)
--  `org-roam-teardown` (turn off)
+=org-roam-mode= is no longer a minor mode to activate Org-roam. To turn on/off Org-roam, use:
+- =org-roam-setup= (turn  on)
+-  =org-roam-teardown= (turn off)
 
 *** Building Cache DB
 
-Use `org-roam-db-sync`. It is called within `org-roam-setup`.
+Use =org-roam-db-sync=. It is called within =org-roam-setup=.
 
-Saving a buffer visiting a file in `org-roam-directory` is also via `after-save-hook`. You should see `org-roam-db-update-file` added to the hook, which is added automatically during `org-roam-setup`.
+Saving a buffer visiting a file in =org-roam-directory= is also via =after-save-hook=. You should see =org-roam-db-update-file= added to the hook, which is added automatically during =org-roam-setup=.
 
 *** Backlink Buffer
     
-To display backlink buffer, use `org-roam-buffer` or `org-roam-buffer-toggle`. By default, the backlink buffer gets created in a normal window (not in a side-window like V1).
+To display backlink buffer, use =org-roam-buffer= or =org-roam-buffer-toggle=. By default, the backlink buffer gets created in a normal window (not in a side-window like V1).
 
-This org-roam buffer has `org-roam-mode` turned on, so you can have a mode specific keybindings available via `org-roam-mode-map`.
+This org-roam buffer has =org-roam-mode= turned on, so you can have a mode specific keybindings available via =org-roam-mode-map=.
 
-To enable the org-roam to refresh based on the current node your point is at, use `org-roam-buffer-toggle`. You should see the backlink buffer refresh by just moving around in a file across different nodes.
+To enable the org-roam to refresh based on the current node your point is at, use =org-roam-buffer-toggle=. You should see the backlink buffer refresh by just moving around in a file across different nodes.
 
-Configuration of the display of the buffer (whether it should be a side-window, and in what width/height) is controlled via the built-in `display-buffer-alist`. As an example:
+Configuration of the display of the buffer (whether it should be a side-window, and in what width/height) is controlled via the built-in =display-buffer-alist=. As an example:
 
 #+begin_src emacs-lisp
 ;; for org-roam-buffer-toggle
