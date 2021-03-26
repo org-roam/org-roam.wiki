@@ -6,7 +6,7 @@ V2 will mark a significant technical and conceptual break from V1 of Org-roam, a
 
 As of 26 March 2021, do not expect a smooth transition or detailed guide and hand-holding support during this transitional phase; V2 is still in an early stage of development. If you are not comfortable with Emacs and Elips, it is probably not pleasant experience and you are advised against moving to V2. The description and tips below are meant for Org-roam users who are intermediate to advaced Emacs and Elisp users who are willing to spend their time to identify, report, and resolve technical issues in the early stage of the new version.
 
-At the same time, Jethro has been very quick to respond to technical issues, engaging with the community responsively, and some community members have been quickly collecting experiences and building knowledge base. The intention of this wiki is to accelerate the knowledge sharing so that more people can start enjoying the brave new world of V2. Ultimately, the aim is to collectively ease your transition from V1 to V2 as smooth as possible for as many of you as possible.
+At the same time, Jethro has been very quick to respond to technical issues, engaging with the community responsively, and some community members have been quickly collecting experiences and building knowledge base. The intention of this wiki is to accelerate the knowledge sharing so that more people can start enjoying the brave new world of V2. Ultimately, the aim is to collectively ease your transition from V1 to V2 for as many of you as possible.
 
 ** How to install and set up the initial configuration
 
