@@ -20,17 +20,17 @@ If this does not make sense to you and have no idea how you might go about insta
 
 You can clone the repo, or download its content, and proceed to configuration in the next sections.
 
-For Doom, adding the following to =package.el= and do =doom -sync= should get you V2.
+For Doom, adding the following to =~=/.doom.d/packages.el= and do =doom sync -u= should get you V2.
 
 #+begin_src emacs-lisp
 (package! org-roam 
   :recipe (:host github :repo "org-roam/org-roam" :branch "v2"))
 #+end_src
 
-*** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemancs)
+*** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemacs)
 
 It is advised that all the V1 config be commented out.
-For example, nobiot uses the following set up to manually activate V2. It's not exactly how he does it, as he uses his own enhancement (e.g. =md-roam= to enable Org-roam to recognise Markdown files -- its minimum set of functions works for V2 and available in his repo).
+For example, @nobiot uses the following set up to manually activate V2. It's not exactly how he does it, as he uses his own enhancement (e.g. =md-roam= to enable Org-roam to recognise Markdown files -- its minimum set of functions works for V2 and available in his repo).
 #+begin_src emacs-lisp
   (defun my/org-roam-load ()
     (interactive)
@@ -117,13 +117,24 @@ Configuration of the display of the buffer (whether it should be a side-window, 
 
 #+begin_src emacs-lisp
 ;; for org-roam-buffer-toggle
-  (setq display-buffer-alist
+  (add-to-list 'display-buffer-alist
         '(;; Left side window
           (".org-roam.*"
            (display-buffer-in-side-window)
            (window-width . 0.25)
            (side . left)
            (slot . 0))))
+#+end_src
+
+or
+#+begin_src emacs-lisp
+;; for org-roam-buffer-toggle
+(add-to-list 'display-buffer-alist
+               '(("\\*org-roam\\*"
+                  (display-buffer-in-direction)
+                  (direction . right)
+                  (window-width . 0.33)
+                  (window-height . fit-window-to-buffer))))
 #+end_src
 
 *** Tags
@@ -133,6 +144,9 @@ V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer rec
 ** Other Tips, etc.
 
 *** TODO Migrating Notes from V1 to V2 (WIP)
+
+There's an incomplete migration script here:
+https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/
 
 *** TODO Hiding Properties
 
