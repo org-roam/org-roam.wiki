@@ -160,23 +160,40 @@ Not directly Org-roam: the standard Org Export does not support links via Org-ID
 There's an incomplete migration script here:
 https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/
 
-*** TODO Hiding Properties
+*** Hiding Properties
+    
+Based on the tip shared on the [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34][Discourse thread]], I (@nobiot)  have adapted it to make it easy to turn to a toggle (e.g. you can create a custom minor mode).
 
-This snippet can be turned into a toggle. If you have done it, please share how.
+- Assumed that the regex used in the original tip works correctly (it does as far as I tested)
+- Opted for Text Properties, instead of Overlay, which may lead to a performance issue in deeply nested Org file
+- Indicated where the property drawer exists with a line prefix "⋮ "; this can be removed if not necessary, or customized to use any characters of your choice
 
-Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34
 #+begin_src emacs-lisp
-(defun org-hide-properties ()
-  "Hide org headline's properties using overlay."
-  (save-excursion
-    (goto-char (point-min))
-    (while (re-search-forward
-            "^ *:PROPERTIES:\n\\( *:.+?:.*\n\\)+ *:END:\n" nil t)
-      (overlay-put (make-overlay
-                    (match-beginning 0) (match-end 0))
-                   'display ""))))
+  (defun my/org-hide-properties-display ()
+    "Hide Org property drawer using text properties.
+  Based on the code shared at
+  https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34."
+    (interactive)
+    (save-excursion
+      (goto-char (point-min))
+      (while (re-search-forward
+              "^ *:PROPERTIES:\n\\( *:.+?:.*\n\\)+ *:END:\n" nil t)
+        (add-text-properties (match-beginning 0) (match-end 0)
+                             (list 'display ""
+                                   'line-prefix "⋮ ")))))
 
-(add-hook 'org-mode-hook #'org-hide-properties)
+  (defun my/org-show-properties-display ()
+    "Show Org property drawer using text properties.
+  Based on the code shared at
+  https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34."
+    (interactive)
+    (save-excursion
+      (goto-char (point-min))
+      (while (re-search-forward
+              "^ *:PROPERTIES:\n\\( *:.+?:.*\n\\)+ *:END:\n" nil t)
+        (remove-list-of-text-properties (match-beginning 0) (match-end 0)
+                             (list 'display
+                                   'line-prefix)))))
 #+end_src
 
 *** Showing the number of backlinks for each node in `org-roam-node-find`
