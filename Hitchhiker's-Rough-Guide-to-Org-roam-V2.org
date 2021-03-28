@@ -36,10 +36,7 @@ For example, @nobiot uses the following set up to manually activate V2. It's not
     (interactive)
     (add-to-list 'load-path "~/local-repos/org-roam/")
     (load-library "org-roam")
-    (require 'org-roam-backlinks)
-    (require 'org-roam-reflinks)
     ;; I have trouble with Ripgrep on Windows
-    ;;(require 'org-roam-unlinked-references)
     (setq org-roam-mode-sections
           (list #'org-roam-backlinks-insert-section
                 #'org-roam-reflinks-insert-section))
@@ -67,9 +64,6 @@ Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
    org-roam-capture
    org-roam-node-find)
   :config
-  (require 'org-roam-backlinks)
-  (require 'org-roam-reflinks)
-  (require 'org-roam-unlinked-references)
   (setq org-roam-mode-sections
         (list #'org-roam-backlinks-insert-section
               #'org-roam-reflinks-insert-section
