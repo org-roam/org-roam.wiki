@@ -139,6 +139,17 @@ or
                   (window-height . fit-window-to-buffer))))
 #+end_src
 
+*** Navigation in Backlink Buffer
+
+To add back mouse click to visit the node in the backlink buffer:
+
+#+begin_src emacs-lisp
+(define-key org-roam-mode-map [mouse-1] #'org-roam-visit-thing)
+#+end_src
+
+Currently no plan to include it with Org-roam V2.
+
+
 *** Tags
 
 V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer recognized by V2.
