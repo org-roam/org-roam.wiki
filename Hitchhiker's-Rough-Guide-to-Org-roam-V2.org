@@ -143,6 +143,11 @@ or
 
 V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer recognized by V2.
 
+*** Export
+
+Not directly Org-roam: the standard Org Export does not support links via Org-ID: "it results in “Unable to resolve link”. It seems from looking at the manual that only file links are supported for linking between files - Publishing links ([[https://orgmode.org/manual/Publishing-links.html#Publishing-links][The Org Manual]]) (https://org-roam.discourse.group/t/org-roam-major-redesign/1198/161)".
+
+
 ** Other Tips, etc.
 
 *** TODO Migrating Notes from V1 to V2 (WIP)
