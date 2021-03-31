@@ -8,11 +8,11 @@ As of 26 March 2021, do not expect a smooth transition or detailed guide and han
 
 At the same time, Jethro has been very quick to respond to technical issues, engaging with the community responsively, and some community members have been quickly collecting experiences and building knowledge base. The intention of this wiki is to accelerate the knowledge sharing so that more people can start enjoying the brave new world of V2. Ultimately, the aim is to collectively ease your transition from V1 to V2 for as many of you as possible.
 
-** How to install and set up the initial configuration
+* How to install and set up the initial configuration
 
 As of 26 March 2021, Org-roam V2 is only available via the GitHub repository, not through MELPA. Here is how you can install it and set it up.
 
-*** Installing V2
+** Installing V2
 
 V2 is available as a branch of Org-roam GitHub repository: https://github.com/org-roam/org-roam/tree/v2.
 
@@ -27,7 +27,7 @@ For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u= 
   :recipe (:host github :repo "org-roam/org-roam" :branch "v2"))
 #+end_src
 
-*** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemacs)
+** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemacs)
 
 It is advised that all the V1 config be commented out. This example is an interactive command and designed to be manually triggered after Emacs has launched. I can be added to a hook to automate this process.
 #+begin_src emacs-lisp
@@ -50,7 +50,7 @@ It is advised that all the V1 config be commented out. This example is an intera
 
 #+end_src
     
-*** Doom
+** Doom
 It is advised that all the V1 config be commented out.
 
 Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
@@ -70,7 +70,7 @@ Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
   (org-roam-setup))
 #+end_src
 
-*** Once You Have Done the Initial Configuration
+** Once You Have Done the Initial Configuration
     
 Once you assign an ID to a file/heading and save, db update should be run automatically.
 
@@ -82,25 +82,25 @@ This should look something like this ([[https://org-roam.discourse.group/t/org-r
 
 [[https://aws1.discourse-cdn.com/free1/uploads/orgroam/original/1X/9d9cb6e899e9d2d3dc489da40ed7b3b8e6fdd54d.png]]
 
-** Notable Differences from V1
+* Notable Differences from V1
 
-*** Node, ID, and Links
+** Node, ID, and Links
 
 Org-roam V2 does not recognize file links. It only recognizes files and headings with ID. Use property drawer and specify ID for relevant files and headings -- you can use Org-ID to automatically generate IDs; or alternatively, you can manually type ID. For Org-roam either way works.
 
-*** =org-roam-mode= is no longer a minor mode
+** =org-roam-mode= is no longer a minor mode
 
 =org-roam-mode= is no longer a minor mode to activate Org-roam. To turn on/off Org-roam, use:
 - =org-roam-setup= (turn  on)
 -  =org-roam-teardown= (turn off)
 
-*** Building Cache DB
+** Building Cache DB
 
 Use =org-roam-db-sync=. It is called within =org-roam-setup=.
 
 Saving a buffer visiting a file in =org-roam-directory= is also via =after-save-hook=. You should see =org-roam-db-update-file= added to the hook, which is added automatically during =org-roam-setup=.
 
-*** Backlink Buffer
+** Backlink Buffer
     
 To display backlink buffer, use =org-roam-buffer= or =org-roam-buffer-toggle=. By default, the backlink buffer gets created in a normal window (not in a side-window like V1).
 
@@ -132,7 +132,7 @@ or
                   (window-height . fit-window-to-buffer))))
 #+end_src
 
-*** Navigation in Backlink Buffer
+** Navigation in Backlink Buffer
 
 To add back mouse click to visit the node in the backlink buffer:
 
@@ -142,24 +142,22 @@ To add back mouse click to visit the node in the backlink buffer:
 
 Currently no plan to include it with Org-roam V2.
 
-
-*** Tags
+** Tags
 
 V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer recognized by V2.
 
-*** Export
+** Export
 
 Not directly Org-roam: the standard Org Export does not support links via Org-ID: "it results in “Unable to resolve link”. It seems from looking at the manual that only file links are supported for linking between files - Publishing links ([[https://orgmode.org/manual/Publishing-links.html#Publishing-links][The Org Manual]]) (https://org-roam.discourse.group/t/org-roam-major-redesign/1198/161)".
 
+* Other Tips, etc.
 
-** Other Tips, etc.
-
-*** TODO Migrating Notes from V1 to V2 (WIP)
+** TODO Migrating Notes from V1 to V2 (WIP)
 
 There's an incomplete migration script here:
 https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/
 
-*** Hiding Properties
+** Hiding Properties
     
 Based on the tip shared on the [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34][Discourse thread]], I (@nobiot)  have adapted it to make it easy to turn to a toggle (e.g. you can create a custom minor mode).
 
@@ -230,7 +228,7 @@ Here’s  [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/175?
 (define-key org-mode-map (kbd "C-c p t") 'org-toggle-properties)
 #+end_src
 
-*** Showing the number of backlinks for each node in `org-roam-node-find`
+** Showing the number of backlinks for each node in `org-roam-node-find`
 [[https://gist.github.com/nobiot/852978b41b1869df3cf9180202f5bbc9][Source code]]
 
 [[https://user-images.githubusercontent.com/12507865/112734570-e9ec6b00-8f46-11eb-9dc2-b58f82cb73bc.png]]
