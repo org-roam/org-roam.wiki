@@ -30,7 +30,6 @@ For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u= 
 *** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemacs)
 
 It is advised that all the V1 config be commented out.
-For example, @nobiot uses the following set up to manually activate V2. It's not exactly how he does it, as he uses his own enhancement (e.g. =md-roam= to enable Org-roam to recognise Markdown files -- its minimum set of functions works for V2 and available in his repo).
 #+begin_src emacs-lisp
   (defun my/org-roam-load ()
     (interactive)
