@@ -154,6 +154,8 @@ Not directly Org-roam: the standard Org Export does not support links via Org-ID
 
 ** TODO Migrating Notes from V1 to V2 (WIP)
 
+[[https://github.com/org-roam/org-roam/issues/1091#issuecomment-703531409][This Elisp script]] has been reported to work
+
 There's an incomplete migration script here:
 https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/
 
