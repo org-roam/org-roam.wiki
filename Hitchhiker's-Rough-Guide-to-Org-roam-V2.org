@@ -158,8 +158,7 @@ Not directly Org-roam: the standard Org Export does not support links via Org-ID
   There is some [[https://orgroam.slack.com/archives/CV160S8EL/p1617376824066600][discussion in this Slack exchange]]
   [A summary will be welcome if someone could work on it]
 
-- There's an incomplete migration script here:
-https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/
+- There's an [[incomplete migration script here][https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/]]
 
 ** Hiding Properties
     
