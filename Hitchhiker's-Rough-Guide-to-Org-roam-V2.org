@@ -142,6 +142,10 @@ To add back mouse click to visit the node in the backlink buffer:
 
 Currently no plan to include it with Org-roam V2.
 
+** Capture template
+
+Commit 1773978 has introduced a new syntax for =org-roam-capture-templates=. Refer to its docstring. A notable difference is the introduction of new mandatory element =:if-new=, and the treatment of =file= and =head= differ from that of V1. You will need to adjust your custom template. Look at the default template as a reference.  
+
 ** Tags
 
 V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer recognized by V2.
