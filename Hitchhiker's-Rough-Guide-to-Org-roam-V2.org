@@ -236,7 +236,7 @@ Here’s  [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/175?
 #+end_src
 
 ** Showing the number of backlinks for each node in `org-roam-node-find`
-Note recent commit has removed the annotation; the following won't work. Kept here for record-keeping purposes.
+
 [[https://gist.github.com/nobiot/852978b41b1869df3cf9180202f5bbc9][Source code]]
 
 [[https://user-images.githubusercontent.com/12507865/112734570-e9ec6b00-8f46-11eb-9dc2-b58f82cb73bc.png]]
