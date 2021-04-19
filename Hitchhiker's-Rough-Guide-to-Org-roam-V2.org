@@ -91,10 +91,24 @@ Org-roam V2 does not recognize file links. It only recognizes files and headings
 ** Following Org-ID Links in Migrated Notes
 
 You have moved to V2; existing notes get cached correctly, but you may not be able to follow the ID links in the V1 notes.
+
 [[https://org-roam.discourse.group/t/org-roam-v2-org-id-id-link-resolution-problem/1491][Source]]:
 
 #+begin_src emacs-lisp
 (setq org-id-extra-files (find-lisp-find-files org-roam-directory "\.org$"))
+#+end_src 
+
+Alternatively, you can update the ID locations file and DB like this:
+#+begin_src emacs-lisp
+(defun my/org-id-update-org-roam-files ()
+  "Update Org-ID locations for all Org-roam files."
+  (interactive)
+  (org-id-update-id-locations (org-roam--list-all-files)))
+
+(defun my/org-id-update-id-current-file ()
+  "Scan the current buffer for Org-ID locations and update them."
+  (interactive)
+  (org-id-update-id-locations (list (buffer-file-name (current-buffer)))))
 #+end_src 
 
 ** =org-roam-mode= is no longer a minor mode
