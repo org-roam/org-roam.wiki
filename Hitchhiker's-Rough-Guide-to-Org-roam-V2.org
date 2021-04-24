@@ -29,7 +29,11 @@ For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u= 
 
 ** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemacs)
 
-It is advised that all the V1 config be commented out. This example is an interactive command and designed to be manually triggered after Emacs has launched. I can be added to a hook to automate this process.
+It is advised that all the V1 config be commented out. This example is an interactive command and designed to be manually triggered after Emacs has launched. 
+It does not have to be function; you can directly set the variables in your =init= file.
+
+Note that commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
+
 #+begin_src emacs-lisp
   (defun my/org-roam-load ()
     (interactive)
@@ -54,6 +58,7 @@ It is advised that all the V1 config be commented out. This example is an intera
     
 ** Doom
 It is advised that all the V1 config be commented out.
+Note that commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
 
 Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
 #+begin_src emacs-lisp
