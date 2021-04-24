@@ -32,7 +32,7 @@ For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u= 
 It is advised that all the V1 config be commented out. This example is an interactive command and designed to be manually triggered after Emacs has launched. 
 It does not have to be function; you can directly set the variables in your =init= file.
 
-Note that commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
+Note that commit [[https://github.com/org-roam/org-roam/commit/0163461f87ba787194556eaa082a17883fcf2359][0163461]] adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
 
 #+begin_src emacs-lisp
   (defun my/org-roam-load ()
@@ -40,7 +40,7 @@ Note that commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user opti
     (add-to-list 'load-path "~/local-repos/org-roam/")
     (load-library "org-roam")
     ;; I have trouble with Ripgrep on Windows
-    ;; Commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user option for
+    ;; Commit 0163461f adds default user option for
     ;; sections. You no longer need to set the variable explicitly
     ;; (setq org-roam-mode-sections
     ;;      (list #'org-roam-backlinks-insert-section
@@ -58,7 +58,7 @@ Note that commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user opti
     
 ** Doom
 It is advised that all the V1 config be commented out.
-Note that commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
+Note that commit [[https://github.com/org-roam/org-roam/commit/0163461f87ba787194556eaa082a17883fcf2359][0163461]] adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
 
 Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
 #+begin_src emacs-lisp
