@@ -36,9 +36,11 @@ It is advised that all the V1 config be commented out. This example is an intera
     (add-to-list 'load-path "~/local-repos/org-roam/")
     (load-library "org-roam")
     ;; I have trouble with Ripgrep on Windows
-    (setq org-roam-mode-sections
-          (list #'org-roam-backlinks-insert-section
-                #'org-roam-reflinks-insert-section))
+    ;; Commit 0163461f87ba787194556eaa082a17883fcf2359 adds default user option for
+    ;; sections. You no longer need to set the variable explicitly
+    ;; (setq org-roam-mode-sections
+    ;;      (list #'org-roam-backlinks-insert-section
+    ;;            #'org-roam-reflinks-insert-section))
     ;;#'org-roam-unlinked-references-insert-section))
     (setq org-roam-directory (file-truename my/permanent-notes-directory))
     (setq org-roam-file-extensions '("org"))
