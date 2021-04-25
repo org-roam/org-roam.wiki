@@ -70,10 +70,10 @@ Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
    org-roam-capture
    org-roam-node-find)
   :config
-  (setq org-roam-mode-sections
-        (list #'org-roam-backlinks-insert-section
-              #'org-roam-reflinks-insert-section
-              #'org-roam-unlinked-references-insert-section))
+  ;;(setq org-roam-mode-sections
+  ;;      (list #'org-roam-backlinks-insert-section
+  ;;            #'org-roam-reflinks-insert-section
+  ;;            #'org-roam-unlinked-references-insert-section))
   (org-roam-setup))
 #+end_src
 
