@@ -14,7 +14,7 @@ As of 26 March 2021, Org-roam V2 is only available via the GitHub repository, no
 
 ** Installing V2
 
-V2 is available as a branch of Org-roam GitHub repository: https://github.com/org-roam/org-roam/tree/v2.
+V2 is available as a branch of Org-roam GitHub repository: [[https://github.com/org-roam/org-roam/tree/v2]].
 
 If this does not make sense to you and have no idea how you might go about installing it, that's probably an early indication that V2 is not good for you at this stage.
 
