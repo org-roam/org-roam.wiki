@@ -175,7 +175,7 @@ Currently no plan to include it with Org-roam V2.
 
 ** Capture template
 
-Commit 1773978 has introduced a new syntax for =org-roam-capture-templates=. Refer to [its docstring](https://github.com/org-roam/org-roam/blob/57f63461cdbfe0da2c27eacbf64de0f7d95f6d3d/org-roam-capture.el#L59). Notable differences include introduction of new mandatory element =:if-new=, and treatment of =file= and =head= differ from that of V1. You will need to adjust your custom template. Look at the default template as a reference.  
+Commit 1773978 has introduced a new syntax for =org-roam-capture-templates=. Refer to [[https://github.com/org-roam/org-roam/blob/57f63461cdbfe0da2c27eacbf64de0f7d95f6d3d/org-roam-capture.el#L59][its docstring]]. Notable differences include introduction of new mandatory element =:if-new=, and treatment of =file= and =head= differ from that of V1. You will need to adjust your custom template. Look at the default template as a reference.  
 
 ** Tags
 
