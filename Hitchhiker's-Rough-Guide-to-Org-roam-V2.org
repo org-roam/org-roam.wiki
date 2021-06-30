@@ -231,11 +231,11 @@ Based on the tip shared on the [[https://org-roam.discourse.group/t/org-roam-maj
                                    'line-prefix)))))
 #+end_src
 
-Here’s  [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/175?u=scotto][another version]].  This one has a case insensitive regexp, and avoids a regexp search on the unhide side of the toggle.
+Here’s another version (modified from [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/175?u=scotto][here]]).  This one has a case insensitive regexp, and avoids a regexp search on the unhide side of the toggle.
 
 #+begin_src emacs-lisp
 (defun org-hide-properties ()
-  "Hide all org-mode headline property drawers in buffer. Could be slow if buffer has a lot of overlays."
+  "Hide all org-mode headline property drawers in buffer. Could be slow if it has a lot of overlays."
   (interactive)
   (save-excursion
     (goto-char (point-min))
@@ -243,27 +243,22 @@ Here’s  [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/175?
             "^ *:properties:\n\\( *:.+?:.*\n\\)+ *:end:\n" nil t)
       (let ((ov_this (make-overlay (match-beginning 0) (match-end 0))))
         (overlay-put ov_this 'display "")
-        (overlay-put ov_this 'hidden-prop-drawer t)))))
+        (overlay-put ov_this 'hidden-prop-drawer t))))
+  (put 'org-toggle-properties-hide-state 'state 'hidden))
 
 (defun org-show-properties ()
   "Show all org-mode property drawers hidden by org-hide-properties."
   (interactive)
-  (remove-overlays (point-min) (point-max) 'hidden-prop-drawer t))
+  (remove-overlays (point-min) (point-max) 'hidden-prop-drawer t)
+  (put 'org-toggle-properties-hide-state 'state 'shown))
 
 (defun org-toggle-properties ()
   "Toggle visibility of property drawers."
   (interactive)
   (if (eq (get 'org-toggle-properties-hide-state 'state) 'hidden)
-      (progn
-        (org-show-properties)
-        (put 'org-toggle-properties-hide-state 'state 'shown))
-    (progn
-      (org-hide-properties)
-      (put 'org-toggle-properties-hide-state 'state 'hidden))))
+      (org-show-properties)
+    (org-hide-properties)))
 
-(define-key org-mode-map (kbd "C-c p h") 'org-hide-properties)
-(define-key org-mode-map (kbd "C-c p s") 'org-show-properties)
-(define-key org-mode-map (kbd "C-c p t") 'org-toggle-properties)
 #+end_src
 
 ** Showing the number of backlinks for each node in `org-roam-node-find`
