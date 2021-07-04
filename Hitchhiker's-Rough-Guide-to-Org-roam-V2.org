@@ -23,6 +23,7 @@ You can clone the repo, or download its content, and proceed to configuration in
 For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u= should get you V2.
 
 #+begin_src emacs-lisp
+(unpin! org-roam)
 (package! org-roam 
   :recipe (:host github :repo "org-roam/org-roam" :branch "v2"))
 #+end_src
