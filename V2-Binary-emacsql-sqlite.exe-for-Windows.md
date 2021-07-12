@@ -1,9 +1,9 @@
 Org-roam V2 relies on a package named `emacsql-sqlite`, which requires a facility to build (compile from source) an executable.
 It is anticipated that many Windows users struggle to do so on their own. 
 
-At this location: https://github.com/nobiot/emacsql-sqlite.exe, you will find a brief instruction how you might do it yourself.
+At this location: https://github.com/nobiot/emacsql-sqlite.exe, you will find a brief instruction on how you might do it yourself.
 
-It's actually easy and automated as long as you follow the instruction. 
+It's actually easy, quick and automated.
 
 This is the recommended way.
 
