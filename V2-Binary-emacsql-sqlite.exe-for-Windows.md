@@ -3,7 +3,9 @@ It is anticipated that many Windows users struggle to do so on their own.
 
 At this location: https://github.com/nobiot/emacsql-sqlite.exe, you will find a brief instruction on how you might do it yourself.
 
-It's actually easy, quick and automated.
+It's actually easy, quick and automated (after a bit of reading and preparation). 
+
+Set aside 45-120 minutes of focus time.
 
 This is the recommended way.
 
