@@ -270,9 +270,9 @@ Here’s another version (modified from [[https://org-roam.discourse.group/t/org
 
 ** Showing context of nodes
 
-Any file or heading that has an =ID= property is a "node" that will show up in `org-roam-find-node` and other similar functions. By default, v2 displays these as =${title:*} ${tags:10}= controlled by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]]. `title` here means either the only file title, or heading title, depending on the type of node. 
+Any file or heading that has an =ID= property is a "node" that will show up in `org-roam-find-node` and other similar functions. By default, v2 displays these as =${title:*} ${tags:10}= controlled by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]]. =title= here means either the only file title, or heading title, depending on the type of node. 
 
-The default setting means that if you have a hypothetical file like this (assume all titles and headings have an org-id, omitted here for brevity):
+The default setting means that if you have a hypothetical file like this (assume the file and all headings have an org-id, omitted here for brevity):
 
 #+begin_src
 #+title: foo
@@ -299,7 +299,7 @@ foo > bar
 foo > bar > foo
 #+end_src
 
-For various cosmetic nits, this is difficult to achieve with the current template functionality, but we can patch the function that creates the entries itself to achieve this:
+For various cosmetic nits, this is difficult to achieve with the current template functionality. However, we can patch the function that creates the entries with `advise-add` to achieve this. Note that you probably want to modify this to your own preferences, eg. this snippet does trim widths at all.
 
 #+begin_src emacs-lisp
 (cl-defmethod org-roam-node-filetitle ((node org-roam-node))
