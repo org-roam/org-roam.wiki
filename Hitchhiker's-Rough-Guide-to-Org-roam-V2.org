@@ -184,7 +184,9 @@ V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer rec
 
 ** Export
 
-Not directly Org-roam: the standard Org Export does not support links via Org-ID: "it results in “Unable to resolve link”. It seems from looking at the manual that only file links are supported for linking between files - Publishing links ([[https://orgmode.org/manual/Publishing-links.html#Publishing-links][The Org Manual]]) (https://org-roam.discourse.group/t/org-roam-major-redesign/1198/161)".
+Org Export supports ID links, but requires some additional setup. First, it is recommended to use `org-id-track-globally` to track all Org IDs. This allows Org export to figure out the file to link to.
+
+To ensure that anchor links directly to the headline are functional, we need to patch `ox-html` to respect the ID property as the anchor tag. [This gist](https://gist.github.com/jethrokuan/d6f80caaec7f49dedffac7c4fe41d132) does exactly that.
 
 * Other Tips, etc.
 
