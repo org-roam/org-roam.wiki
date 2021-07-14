@@ -274,7 +274,7 @@ Here’s another version (modified from [[https://org-roam.discourse.group/t/org
 
 Any file or heading that has an =ID= property is a "node" that will show up in =org-roam-find-node= and other similar functions. How each node appears in the buffer is set by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]]. 
 
-As if 2021-07-13, the default is =${title:*} ${tags:10}=. =title= here means either the file title or heading title, depending on the type of node. The default setting means that if you have a hypothetical file like this (assume the file and all headings have an org-id, omitted here for brevity):
+As of 2021-07-13, the default is =${title:*} ${tags:10}=. =title= here means either the file title or heading title, depending on the type of node. The default setting means that if you have a hypothetical file like this (assume the file and all headings have an org-id, omitted here for brevity):
 
 #+begin_src
 #+title: foo
