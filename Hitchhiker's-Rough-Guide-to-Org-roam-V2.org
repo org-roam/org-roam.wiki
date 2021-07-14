@@ -268,11 +268,11 @@ Here’s another version (modified from [[https://org-roam.discourse.group/t/org
 
 [[https://user-images.githubusercontent.com/12507865/112734570-e9ec6b00-8f46-11eb-9dc2-b58f82cb73bc.png]]
 
-** Showing context of nodes
+** Showing hierarchy of nodes
 
-Any file or heading that has an =ID= property is a "node" that will show up in `org-roam-find-node` and other similar functions. By default, v2 displays these as =${title:*} ${tags:10}= controlled by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]]. =title= here means either the only file title, or heading title, depending on the type of node. 
+Any file or heading that has an =ID= property is a "node" that will show up in `org-roam-find-node` and other similar functions. How each node appears in the buffer is set by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]]. 
 
-The default setting means that if you have a hypothetical file like this (assume the file and all headings have an org-id, omitted here for brevity):
+As if 2021-07-13, the default is =${title:*} ${tags:10}=. =title= here means either the file title or heading title, depending on the type of node. The default setting means that if you have a hypothetical file like this (assume the file and all headings have an org-id, omitted here for brevity):
 
 #+begin_src
 #+title: foo
@@ -281,7 +281,7 @@ The default setting means that if you have a hypothetical file like this (assume
 ** foo
 #+end_src
 
-you will see this in your =org-roam-find-node=
+You will see this when you invoke =org-roam-find-node=
 
 #+begin_src
 foo
@@ -290,7 +290,7 @@ bar
 foo
 #+end_src
 
-That is, by default settings, files and headings are treated on equal footing. However, we may want to show the hierarchy/path/context of a node
+We may want to show the hierarchy of a node relative to the file it is in, like so:
 
 #+begin_src.
 foo
@@ -299,26 +299,29 @@ foo > bar
 foo > bar > foo
 #+end_src
 
-For various cosmetic nits, this is difficult to achieve with the current template functionality. However, we can patch the function that creates the entries with `advise-add` to achieve this. Note that you probably want to modify this to your own preferences, eg. this snippet does trim widths at all.
+Use this snippet to achieve this:
 
 #+begin_src emacs-lisp
-(cl-defmethod org-roam-node-filetitle ((node org-roam-node))
-   "Return the file TITLE for the node."
-   (org-roam-get-keyword "TITLE" (org-roam-node-file node)))
 
-(defun my/org-roam-node--format-entry (node width)
-  (let ((display (org-roam-node-title node))
-         (tags (org-roam-node-tags node))
-         (olp (org-roam-node-olp node))
-         (level (org-roam-node-level node))
-         (filetitle (org-roam-node-filetitle node)))
-    (when (> level 1) (setq display (concat (string-join olp " > ") " > " display)))
-    (when (> level 0) (setq display (concat filetitle " > " display)))
-    (when tags (setq display (concat "[" (org-roam--tags-to-str tags) "] " display)))
-    display))
+  (cl-defmethod org-roam-node-filetitle ((node org-roam-node))
+    "Return the file TITLE for the node."
+    (org-roam-get-keyword "TITLE" (org-roam-node-file node)))
 
-(advice-add 'org-roam-node--format-entry :override #'my/org-roam-node--format-entry)
+  (cl-defmethod org-roam-node-hierarchy ((node org-roam-node))
+    "Return the hierarchy for the node."
+    (let ((title (org-roam-node-title node))
+          (olp (org-roam-node-olp node))
+          (level (org-roam-node-level node))
+          (filetitle (org-roam-node-filetitle node)))
+      (concat
+       (if (> level 0) (concat filetitle " > "))
+       (if (> level 1) (concat (string-join olp " > ") " > "))
+       title))
+    )
+
+  (setq org-roam-node-display-template "${hierarchy:*} ${tags:20}")
+
 #+end_src
 
-For more discussion, see https://github.com/org-roam/org-roam/issues/1565.
+For more discussion, see [[https://github.com/org-roam/org-roam/issues/1565][#1565]].
 
