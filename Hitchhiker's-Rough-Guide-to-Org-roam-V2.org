@@ -1,146 +1,65 @@
-* Before You Plunge
-
-Discourse  [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198][Source]]
-
-V2 will mark a significant technical and conceptual break from V1 of Org-roam, and introduce a new paradigm, while improving on the original intent: "Org-roam is a tool for networked thought. It reproduces some of [[https://roamresearch.com/][Roam Research]]’s key features within [[https://orgmode.org/][Org-mode]] ([[https://www.orgroam.com/manual.html#Introduction][Org-roam User Manual]])."  Examples of the break include file-based "notes" in V1 vs Org-ID-based "nodes" in V2; and V1's customizable tags vs tags from default Org Mode in V2.
-
-As of 26 March 2021, do not expect a smooth transition or detailed guide and hand-holding support during this transitional phase; V2 is still in an early stage of development. If you are not comfortable with Emacs and Elisp, it is probably not pleasant experience and you are advised against moving to V2. The description and tips below are meant for Org-roam users who are intermediate to advanced Emacs and Elisp users who are willing to spend their time to identify, report, and resolve technical issues in the early stage of the new version.
-
-At the same time, Jethro has been very quick to respond to technical issues, engaging with the community responsively, and some community members have been quickly collecting experiences and building knowledge base. The intention of this wiki is to accelerate the knowledge sharing so that more people can start enjoying the brave new world of V2. Ultimately, the aim is to collectively ease your transition from V1 to V2 for as many of you as possible.
-
-* How to install and set up the initial configuration
-
-As of 26 March 2021, Org-roam V2 is only available via the GitHub repository, not through MELPA. Here is how you can install it and set it up.
-
-** Installing V2
-
-V2 is available as a branch of Org-roam GitHub repository: [[https://github.com/org-roam/org-roam/tree/v2]].
-
-If this does not make sense to you and have no idea how you might go about installing it, that's probably an early indication that V2 is not good for you at this stage.
-
-You can clone the repo, or download its content, and proceed to configuration in the next sections.
-
-For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u= should get you V2.
-
-#+begin_src emacs-lisp
-(unpin! org-roam)
-(package! org-roam 
-  :recipe (:host github :repo "org-roam/org-roam" :branch "v2"))
-#+end_src
-
-** Configuration for Vanilla Emacs (No Distribution such as Doom or Spacemacs)
-
-It is advised that all the V1 config be commented out. This example is an interactive command and designed to be manually triggered after Emacs has launched. 
-It does not have to be function; you can directly set the variables in your =init= file.
-
-Note that commit [[https://github.com/org-roam/org-roam/commit/0163461f87ba787194556eaa082a17883fcf2359][0163461]] adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
-
-#+begin_src emacs-lisp
-  (defun my/org-roam-load ()
-    (interactive)
-    (add-to-list 'load-path "~/local-repos/org-roam/")
-    (load-library "org-roam")
-    ;; I have trouble with Ripgrep on Windows
-    ;; Commit 0163461f adds default user option for
-    ;; sections. You no longer need to set the variable explicitly
-    ;; (setq org-roam-mode-sections
-    ;;      (list #'org-roam-backlinks-insert-section
-    ;;            #'org-roam-reflinks-insert-section))
-    ;;#'org-roam-unlinked-references-insert-section))
-    (setq org-roam-directory (file-truename my/permanent-notes-directory))
-    (setq org-roam-file-extensions '("org"))
-    (org-roam-setup)
-    (define-key global-map (kbd "C-c n /") #'org-roam-node-find)
-    (define-key global-map (kbd "C-c n c") #'org-roam-capture)
-    (define-key global-map (kbd "C-c n i") #'org-roam-node-insert)
-    (define-key global-map (kbd "C-c n r") #'org-roam-buffer-toggle))
-
-#+end_src
-    
-** Doom
-It is advised that all the V1 config be commented out.
-Note that commit [[https://github.com/org-roam/org-roam/commit/0163461f87ba787194556eaa082a17883fcf2359][0163461]] adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
-
-Source: https://org-roam.discourse.group/t/org-roam-major-redesign/1198/150
-#+begin_src emacs-lisp
-(use-package! org-roam
-  :after org
-  :commands
-  (org-roam-buffer
-   org-roam-setup
-   org-roam-capture
-   org-roam-node-find)
-  :config
-  ;;(setq org-roam-mode-sections
-  ;;      (list #'org-roam-backlinks-insert-section
-  ;;            #'org-roam-reflinks-insert-section
-  ;;            #'org-roam-unlinked-references-insert-section))
-  (org-roam-setup))
-#+end_src
-
-** Once You Have Done the Initial Configuration
-    
-Once you assign an ID to a file/heading and save, db update should be run automatically.
-
-Once node IDs are stored in the db, you should be able to see a list of the nodes via =org-roam-node-find= (not -files any longer).
-
-To open the backlinks buffer (no longer a side-buffer by default), run =org-roam-buffer= or =org-roam-buffer-toggle= on an ID’ed headline or ID’ed file. 
-
-This should look something like this ([[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/61?u=nobiot][source]]):
+* Introduction
 
 [[https://aws1.discourse-cdn.com/free1/uploads/orgroam/original/1X/9d9cb6e899e9d2d3dc489da40ed7b3b8e6fdd54d.png]]
 
-* Notable Differences from V1
 
+Org-roam V2 has been in the works for over half a year ([[https://org-roam.discourse.group/t/org-roam-major-redesign/1198][original Discourse
+post]]). It marks a significant technical and conceptual break from V1 of
+Org-roam. It introduces a new paradigm, while improving on the original intent:
+"Org-roam is a tool for networked thought. It reproduces some of [[https://roamresearch.com/][Roam Research]]’s
+key features within [[https://orgmode.org/][Org-mode]] ([[https://www.orgroam.com/manual.html#Introduction][Org-roam User Manual]])." Examples of the breaking
+changes include the deprecation of file-based linking in V1, instead opting for
+Org-ID-based "nodes" in V2.
+
+As of 16 Jul 2021, V2 is in a stable state and will be released within the week.
+More specifically, the v2 branch will be merged into master. MELPA will pick up
+changes to the branch, and build the v2 package. This means that package
+upgrades via MELPA, or those who do not pin their packages will automatically
+upgrade to v2.
+
+This means that users of Org-roam, regardless of being on v1 or v2, will have to
+prepare for the incoming changes.
+
+* Notable Differences
 ** Node, ID, and Links
 
-Org-roam V2 does not recognize file links. It only recognizes files and headings with ID. Use property drawer and specify ID for relevant files and headings -- you can use Org-ID to automatically generate IDs; or alternatively, you can manually type ID. For Org-roam either way works.
+Org-roam V2 does not recognize ~file:~ links. It only recognizes files and
+headings with ID. Use property drawer and specify ID for relevant files and
+headings -- you can use Org-ID (~M-x org-id-get-create~) to automatically
+generate IDs; or alternatively, you can manually type an ID.
 
-** Following Org-ID Links in Migrated Notes
+** =org-roam-mode= is no longer a global minor mode
 
-You have moved to V2; existing notes get cached correctly, but you may not be able to follow the ID links in the V1 notes.
-The issue and solutions have been discussed here: [[https://org-roam.discourse.group/t/org-roam-v2-org-id-id-link-resolution-problem/1491][Source]]:
-
-For a solution, see if one of the ways below works for you.
-
-#+begin_src emacs-lisp
-(setq org-id-extra-files (find-lisp-find-files org-roam-directory "\.org$"))
-#+end_src 
-
-Alternatively, you can update the ID locations file and DB like this:
-#+begin_src emacs-lisp
-(defun my/org-id-update-org-roam-files ()
-  "Update Org-ID locations for all Org-roam files."
-  (interactive)
-  (org-id-update-id-locations (org-roam--list-all-files)))
-
-(defun my/org-id-update-id-current-file ()
-  "Scan the current buffer for Org-ID locations and update them."
-  (interactive)
-  (org-id-update-id-locations (list (buffer-file-name (current-buffer)))))
-#+end_src 
-
-** =org-roam-mode= is no longer a minor mode
-
-=org-roam-mode= is no longer a minor mode to activate Org-roam. To turn on/off Org-roam, use:
+=org-roam-mode= is no longer a global minor mode to activate Org-roam. To turn
+on/off Org-roam, use:
 - =org-roam-setup= (turn  on)
 -  =org-roam-teardown= (turn off)
 
 ** Building Cache DB
 
-Use =org-roam-db-sync=. It is called within =org-roam-setup=.
+In v2, there is only one function to use: =org-roam-db-sync=. It is called
+within =org-roam-setup=. ~org-roam-setup~ ensures that the database is always in
+sync with your notes.
 
-Saving a buffer visiting a file in =org-roam-directory= is also via =after-save-hook=. You should see =org-roam-db-update-file= added to the hook, which is added automatically during =org-roam-setup=.
+There is no more customization option on when the database is updated. V2 is
+fast and the defaults are sufficient.
 
 ** Backlink Buffer
-    
-To display backlink buffer, use =org-roam-buffer= or =org-roam-buffer-toggle=. By default, the backlink buffer gets created in a normal window (not in a side-window like V1).
 
-This org-roam buffer has =org-roam-mode= turned on, so you can have a mode specific keybindings available via =org-roam-mode-map=.
+To display backlink buffer, use =org-roam-buffer= or =org-roam-buffer-toggle=.
+By default, the backlink buffer gets created in a normal window (not in a
+side-window like V1).
 
-To enable the org-roam to refresh based on the current node your point is at, use =org-roam-buffer-toggle=. You should see the backlink buffer refresh by just moving around in a file across different nodes.
+This org-roam buffer has =org-roam-mode= turned on, so you can have a mode
+specific keybindings available via =org-roam-mode-map=.
 
-Configuration of the display of the buffer (whether it should be a side-window, and in what width/height) is controlled via the built-in =display-buffer-alist=. As an example:
+To enable the org-roam to refresh based on the current node your point is at,
+use =org-roam-buffer-toggle=. You should see the backlink buffer refresh by just
+moving around in a file across different nodes.
+
+Configuration of the display of the buffer (whether it should be a side-window,
+and in what width/height) is controlled via the built-in =display-buffer-alist=.
+As an example:
 
 #+begin_src emacs-lisp
 ;; for org-roam-buffer-toggle
@@ -166,75 +85,189 @@ or
 
 ** Navigation in Backlink Buffer
 
-To add back mouse click to visit the node in the backlink buffer:
+Navigation in the backlink buffer is intuitive (use ~RET~, ~C-u RET~).
+
+For mouse users, to add back mouse click to visit the node in the backlink
+buffer:
 
 #+begin_src emacs-lisp
 (define-key org-roam-mode-map [mouse-1] #'org-roam-visit-thing)
 #+end_src
 
-Currently no plan to include it with Org-roam V2.
+** Capture templates
 
-** Capture template
+V2 has overhauled and upgraded the template system. Please refer to the default
+template for ~org-roam-capture-templates~ and its docstring for reference.
 
-Commit 1773978 has introduced a new syntax for =org-roam-capture-templates=. Refer to [[https://github.com/org-roam/org-roam/blob/57f63461cdbfe0da2c27eacbf64de0f7d95f6d3d/org-roam-capture.el#L59][its docstring]]. Notable differences include introduction of new mandatory element =:if-new=, and treatment of =file= and =head= differ from that of V1. You will need to adjust your custom template. Look at the default template as a reference.  
+Notable differences include introduction of new mandatory element =:if-new=, and
+treatment of =file= and =head= differ from that of V1, as well as support for
+entry types, OLP, and datetree.
 
 ** Tags
 
-V2 only uses tags of Org Mode. The unique tag system used by V1 is no longer recognized by V2.
+V2 removes the overloading of "tags" that v1 had. V2 now only recognizes
+official Org tags.
 
 ** Export
 
-Org Export supports ID links, but requires some additional setup. First, it is recommended to use `org-id-track-globally` to track all Org IDs. This allows Org export to figure out the file to link to.
+Org Export supports ID links, but requires some additional setup. First, it is
+recommended to use ~org-id-track-globally~ to track all Org IDs. This allows Org
+export to figure out the file to link to.
 
-To ensure that anchor links directly to the headline are functional, we need to patch `ox-html` to respect the ID property as the anchor tag. [This gist](https://gist.github.com/jethrokuan/d6f80caaec7f49dedffac7c4fe41d132) does exactly that.
+To ensure that anchor links directly to the headline are functional, we need to
+patch `ox-html` to respect the ID property as the anchor tag. [[https://gist.github.com/jethrokuan/d6f80caaec7f49dedffac7c4fe41d132][This gist]] does
+exactly that.
 
-* Other Tips, etc.
+* Preparation Instructions
+** Getting early access to V2
 
-** TODO Migrating Notes from V1 to V2 (WIP)
+For those who want to get their hands on v2 early, v2 is available as a branch
+of Org-roam GitHub repository: [[https://github.com/org-roam/org-roam/tree/v2]].
 
-- [[https://github.com/org-roam/org-roam/issues/1091#issuecomment-703531409][This Elisp script]] has been reported to work
-  There is some [[https://orgroam.slack.com/archives/CV160S8EL/p1617376824066600][discussion in this Slack exchange]]
-  [A summary will be welcome if someone could work on it]
+If this does not make sense to you and have no idea how you might go about
+installing it, that's probably an early indication that V2 is not good for you
+at this stage.
 
-- There's an [[https://gist.github.com/jethrokuan/02f41028fb4a6f81787dc420fb99b6e4/][incomplete migration script here]]
+You can clone the repo, or download its content, and proceed to configuration in
+the next sections.
 
-** Hiding Properties
-    
-Based on the tip shared on the [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34][Discourse thread]], I (@nobiot)  have adapted it to make it easy to turn to a toggle (e.g. you can create a custom minor mode).
-
-- Assumed that the regex used in the original tip works correctly (it does as far as I tested)
-- Opted for Text Properties, instead of Overlay, which may lead to a performance issue in deeply nested Org file
-- Indicated where the property drawer exists with a line prefix "⋮ "; this can be removed if not necessary, or customized to use any characters of your choice
+For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u=
+should get you V2.
 
 #+begin_src emacs-lisp
-  (defun my/org-hide-properties-display ()
-    "Hide Org property drawer using text properties.
-  Based on the code shared at
-  https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34."
-    (interactive)
-    (save-excursion
-      (goto-char (point-min))
-      (while (re-search-forward
-              "^ *:PROPERTIES:\n\\( *:.+?:.*\n\\)+ *:END:\n" nil t)
-        (add-text-properties (match-beginning 0) (match-end 0)
-                             (list 'display ""
-                                   'line-prefix "⋮ ")))))
-
-  (defun my/org-show-properties-display ()
-    "Show Org property drawer using text properties.
-  Based on the code shared at
-  https://org-roam.discourse.group/t/org-roam-major-redesign/1198/34."
-    (interactive)
-    (save-excursion
-      (goto-char (point-min))
-      (while (re-search-forward
-              "^ *:PROPERTIES:\n\\( *:.+?:.*\n\\)+ *:END:\n" nil t)
-        (remove-list-of-text-properties (match-beginning 0) (match-end 0)
-                             (list 'display
-                                   'line-prefix)))))
+(unpin! org-roam)
+(package! org-roam
+  :recipe (:host github :repo "org-roam/org-roam" :branch "v2"))
 #+end_src
 
-Here’s another version (modified from [[https://org-roam.discourse.group/t/org-roam-major-redesign/1198/175?u=scotto][here]]).  This one has a case insensitive regexp, and avoids a regexp search on the unhide side of the toggle.
+Remove all the previous v1 config. This example is an interactive command and
+designed to be manually triggered after Emacs has launched. It does not have to
+be function; you can directly set the variables in your =init= file.
+
+Note that commit [[https://github.com/org-roam/org-roam/commit/0163461f87ba787194556eaa082a17883fcf2359][0163461]] adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
+
+#+begin_src emacs-lisp
+;; Vanilla Emacs
+(defun my/org-roam-load ()
+  (interactive)
+  (add-to-list 'load-path "~/local-repos/org-roam/")
+  (load-library "org-roam")
+  ;; I have trouble with Ripgrep on Windows
+  ;; Commit 0163461f adds default user option for
+  ;; sections. You no longer need to set the variable explicitly
+  ;; (setq org-roam-mode-sections
+  ;;      (list #'org-roam-backlinks-insert-section
+  ;;            #'org-roam-reflinks-insert-section))
+  ;;#'org-roam-unlinked-references-insert-section))
+  (setq org-roam-directory (file-truename my/permanent-notes-directory))
+  (setq org-roam-file-extensions '("org"))
+  (org-roam-setup)
+  (define-key global-map (kbd "C-c n /") #'org-roam-node-find)
+  (define-key global-map (kbd "C-c n c") #'org-roam-capture)
+  (define-key global-map (kbd "C-c n i") #'org-roam-node-insert)
+  (define-key global-map (kbd "C-c n r") #'org-roam-buffer-toggle))
+
+;; Doom Emacs
+(use-package! org-roam
+  :after org
+  :commands
+  (org-roam-buffer
+   org-roam-setup
+   org-roam-capture
+   org-roam-node-find)
+  :config
+  ;;(setq org-roam-mode-sections
+  ;;      (list #'org-roam-backlinks-insert-section
+  ;;            #'org-roam-reflinks-insert-section
+  ;;            #'org-roam-unlinked-references-insert-section))
+  (org-roam-setup))
+#+end_src
+
+** Upgrading to V2 When It Comes
+
+You don't have to do anything. When you receive the upgrade, a warning will show
+(more below).
+
+** Staying on v1
+
+While not recommended, you can opt to stay on v1 by fetching the content from
+this repository: https://github.com/org-roam/org-roam-v1
+
+You can find more installation instructions there.
+* Migration Instructions
+
+Upon upgrading to v2, you should see a warning as follows:
+
+#+begin_src text
+------------------------------------
+WARNING: You're now on Org-roam v2!
+------------------------------------
+
+You may have arrived here from a general package upgrade. v2 of
+Org-roam is incompatible with v1, and you may need to migrate the
+notes you have already taken. To run through the wizard, run:
+
+  M-x org-roam-migrate-wizard
+
+If you have arrived on v2 via a package upgrade but wish to stay
+on v1, v1 is unfortunately not distributed on MELPA. See
+org-roam/org-roam-v1 on GitHub on how to install v1.
+
+If you've gone through the migration steps (if necessary), and
+know what you're doing set `org-roam-v2-ack' to `t' to disable
+this warning. You can do so by adding:
+
+(setq org-roam-v2-ack t)
+
+To your init file.
+
+#+end_src
+
+This means that you have successfully obtained v2 of Org-roam. However, if you
+had been using v1 before, then your notes may at the moment be incompatible with
+v2. As the warning states, to migrate your notes to v2, you will need to first
+configure your ~org-roam-directory~:
+
+#+begin_src emacs-lisp
+(setq org-roam-directory (file-truename "/path/to/org/files"))
+#+end_src
+
+and then run ~M-x org-roam-migrate-wizard~.
+
+This migration wizard may take some time, as it processes your notes one by one.
+Note that it backs up your notes in a folder called ~org-roam.bak~ in the
+directory your ~org-roam-directory~ is located. When that is complete, you can
+check that you have upgraded sucessfully by running ~M-x org-roam-node-find~.
+You should see your list of notes.
+
+Once you have confirmed that everything is working correctly, you can add ~(setq
+org-roam-v2-ack t)~ to your init file.
+
+If you face any issues during migration, please file a report on GitHub with
+relevant information (backtrace, expected/actual results etc.), or ask for help
+on Slack or Discourse.
+
+* V2 Quickstart
+
+The key concept to understand is that Org-roam v2 now tracks "nodes". A node is
+/any file or headline with an ID/. You can create IDs for your files and
+headlines by using ~M-x org-id-get-create~.
+
+The core functions we use in Org-roam v2 are the following:
+
+- ~org-roam-capture~
+- ~org-roam-node-find~
+- ~org-roam-node-insert~
+- ~org-roam-buffer-toggle~
+
+It is recommended that you give these interactive commands a try. For more
+information, please refer to the manual.
+
+* Other Tips, etc.
+** Hiding the Properties Drawer
+
+Some people are bothered by the appearance of the properties drawer, and would
+like to hide it. The following snippets allows just that.
 
 #+begin_src emacs-lisp
 (defun org-hide-properties ()
@@ -261,7 +294,6 @@ Here’s another version (modified from [[https://org-roam.discourse.group/t/org
   (if (eq (get 'org-toggle-properties-hide-state 'state) 'hidden)
       (org-show-properties)
     (org-hide-properties)))
-
 #+end_src
 
 ** Showing the number of backlinks for each node in `org-roam-node-find`
@@ -270,35 +302,30 @@ Here’s another version (modified from [[https://org-roam.discourse.group/t/org
 
 [[https://user-images.githubusercontent.com/12507865/112734570-e9ec6b00-8f46-11eb-9dc2-b58f82cb73bc.png]]
 
-** Showing hierarchy of nodes
+** Showing node hierarchy
 
-Any file or heading that has an =ID= property is a "node" that will show up in =org-roam-find-node= and other similar functions. How each node appears in the buffer is set by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]]. 
+Any file or heading that has an =ID= property is a "node" that will show up in =org-roam-find-node= and other similar functions. How each node appears in the buffer is set by [[https://github.com/org-roam/org-roam/blob/c32b3fb16fd56556c7a36519f90c188857671947/org-roam.el#L546][org-roam-node-display-template]].
 
 As of 2021-07-13, the default is =${title:*} ${tags:10}=. =title= here means either the file title or heading title, depending on the type of node. The default setting means that if you have a hypothetical file like this (assume the file and all headings have an org-id, omitted here for brevity):
 
-#+begin_src
-#+title: foo
-* foo
-* bar
-** foo
+#+begin_src org
+,#+title: foo
+,* foo
+,* bar
+,** foo
 #+end_src
 
 You will see this when you invoke =org-roam-find-node=
 
-#+begin_src
-foo
-foo
-bar
-foo
+#+begin_src text
+foo foo bar foo
 #+end_src
 
-We may want to show the hierarchy of a node relative to the file it is in, like so:
+We may want to show the hierarchy of a node relative to the file it is in, like
+so:
 
-#+begin_src.
-foo
-foo > foo
-foo > bar
-foo > bar > foo
+#+begin_src text
+foo foo > foo foo > bar foo > bar > foo
 #+end_src
 
 Use this snippet to achieve this:
@@ -321,9 +348,27 @@ Use this snippet to achieve this:
        title))
     )
 
-  (setq org-roam-node-display-template "${hierarchy:*} ${tags:20}")
+  (setq org-roam-node-display-template "${hierarchy:*}
+  ${tags:20}")
 
 #+end_src
 
 For more discussion, see [[https://github.com/org-roam/org-roam/issues/1565][#1565]].
+** Filtering by subdirectory
 
+In v1 it was possible to use sub-directories as part of the tagging system. This
+is no longer possible in v2. But it is still possible to emulate the behaviour
+in v1.
+
+First, we define an accessor ~org-roam-node-directories~ that returns the string
+containing its subdirectories. Then, we add it to our rich UI template, so we
+can filter by subdirectory.
+
+#+begin_src emacs-lisp
+(cl-defmethod org-roam-node-directories ((node org-roam-node))
+  (if-let ((dirs (file-name-directory (file-relative-name (org-roam-node-file node) org-roam-directory))))
+      (format "(%s)" (string-join (f-split dirs) "/"))
+    ""))
+
+(setq org-roam-node-display-template "${directories:10} ${title:*} ${tags:10}")
+#+end_src
