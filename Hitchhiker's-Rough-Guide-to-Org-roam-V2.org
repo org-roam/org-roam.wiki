@@ -122,71 +122,8 @@ patch `ox-html` to respect the ID property as the anchor tag. [[https://gist.git
 exactly that.
 
 * Preparation Instructions
-** Getting early access to V2
 
-For those who want to get their hands on v2 early, v2 is available as a branch
-of Org-roam GitHub repository: [[https://github.com/org-roam/org-roam/tree/v2]].
-
-If this does not make sense to you and have no idea how you might go about
-installing it, that's probably an early indication that V2 is not good for you
-at this stage.
-
-You can clone the repo, or download its content, and proceed to configuration in
-the next sections.
-
-For Doom, adding the following to =~/.doom.d/packages.el= and do =doom sync -u=
-should get you V2.
-
-#+begin_src emacs-lisp
-(unpin! org-roam)
-(package! org-roam
-  :recipe (:host github :repo "org-roam/org-roam" :branch "v2"))
-#+end_src
-
-Remove all the previous v1 config. This example is an interactive command and
-designed to be manually triggered after Emacs has launched. It does not have to
-be function; you can directly set the variables in your =init= file.
-
-Note that commit [[https://github.com/org-roam/org-roam/commit/0163461f87ba787194556eaa082a17883fcf2359][0163461]] adds default user option for sections. You no longer need to set the variable explicitly (except for unlinked references). The names of the functions have been changed; ensure to align the values accordingly.
-
-#+begin_src emacs-lisp
-;; Vanilla Emacs
-(defun my/org-roam-load ()
-  (interactive)
-  (add-to-list 'load-path "~/local-repos/org-roam/")
-  (load-library "org-roam")
-  ;; I have trouble with Ripgrep on Windows
-  ;; Commit 0163461f adds default user option for
-  ;; sections. You no longer need to set the variable explicitly
-  ;; (setq org-roam-mode-sections
-  ;;      (list #'org-roam-backlinks-insert-section
-  ;;            #'org-roam-reflinks-insert-section))
-  ;;#'org-roam-unlinked-references-insert-section))
-  (setq org-roam-directory (file-truename my/permanent-notes-directory))
-  (setq org-roam-file-extensions '("org"))
-  (org-roam-setup)
-  (define-key global-map (kbd "C-c n /") #'org-roam-node-find)
-  (define-key global-map (kbd "C-c n c") #'org-roam-capture)
-  (define-key global-map (kbd "C-c n i") #'org-roam-node-insert)
-  (define-key global-map (kbd "C-c n r") #'org-roam-buffer-toggle))
-
-;; Doom Emacs
-(use-package! org-roam
-  :after org
-  :commands
-  (org-roam-buffer
-   org-roam-setup
-   org-roam-capture
-   org-roam-node-find)
-  :config
-  ;;(setq org-roam-mode-sections
-  ;;      (list #'org-roam-backlinks-insert-section
-  ;;            #'org-roam-reflinks-insert-section
-  ;;            #'org-roam-unlinked-references-insert-section))
-  (org-roam-setup))
-#+end_src
-
-** Upgrading to V2 When It Comes
+** Upgrading to V2 
 
 You don't have to do anything. When you receive the upgrade, a warning will show
 (more below).
