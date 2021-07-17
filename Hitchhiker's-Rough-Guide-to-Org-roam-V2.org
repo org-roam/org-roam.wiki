@@ -11,14 +11,12 @@ key features within [[https://orgmode.org/][Org-mode]] ([[https://www.orgroam.co
 changes include the deprecation of file-based linking in V1, instead opting for
 Org-ID-based "nodes" in V2.
 
-As of 16 Jul 2021, V2 is in a stable state and will be released within the week.
-More specifically, the v2 branch will be merged into master. MELPA will pick up
-changes to the branch, and build the v2 package. This means that package
-upgrades via MELPA, or those who do not pin their packages will automatically
-upgrade to v2.
+As of 17 Jul 2021, V2 has been released and merged into master. Both MELPA and MELPA-Stable have picked up
+changes and built the v2 package. This means that package upgrades via MELPA, or those who do not pin their 
+packages will automatically upgrade to v2.
 
 This means that users of Org-roam, regardless of being on v1 or v2, will have to
-prepare for the incoming changes.
+prepare for the changes brought in by V2.
 
 * Notable Differences
 ** Node, ID, and Links
@@ -63,6 +61,21 @@ As an example:
 
 #+begin_src emacs-lisp
 ;; for org-roam-buffer-toggle
+;; Recommendation in the official manual
+(add-to-list 'display-buffer-alist
+               '(("\\*org-roam\\*"
+                  (display-buffer-in-direction)
+                  (direction . right)
+                  (window-width . 0.33)
+                  (window-height . fit-window-to-buffer))))
+#+end_src
+
+or
+
+#+begin_src emacs-lisp
+;; for org-roam-buffer-toggle
+;; Use side-window like V1
+;; This can take advantage of slots available with it
   (add-to-list 'display-buffer-alist
         '(;; Left side window
           (".org-roam.*"
@@ -72,16 +85,6 @@ As an example:
            (slot . 0))))
 #+end_src
 
-or
-#+begin_src emacs-lisp
-;; for org-roam-buffer-toggle
-(add-to-list 'display-buffer-alist
-               '(("\\*org-roam\\*"
-                  (display-buffer-in-direction)
-                  (direction . right)
-                  (window-width . 0.33)
-                  (window-height . fit-window-to-buffer))))
-#+end_src
 
 ** Navigation in Backlink Buffer
 
