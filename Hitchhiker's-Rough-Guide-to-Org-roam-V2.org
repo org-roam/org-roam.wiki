@@ -182,6 +182,8 @@ directory your ~org-roam-directory~ is located. When that is complete, you can
 check that you have upgraded sucessfully by running ~M-x org-roam-node-find~.
 You should see your list of notes.
 
+If you get a "selecting deleted buffer" error disable the global-git-gutter+-mode. 
+
 Once you have confirmed that everything is working correctly, you can add ~(setq
 org-roam-v2-ack t)~ to your init file.
 
