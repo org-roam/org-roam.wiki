@@ -30,13 +30,13 @@ generate IDs; or alternatively, you can manually type an ID.
 
 =org-roam-mode= is no longer a global minor mode to activate Org-roam. To turn
 on/off Org-roam, use:
-- =org-roam-setup= (turn  on)
--  =org-roam-teardown= (turn off)
+- =org-roam-db-autosync-mode= (turn  on)
+-  =org-roam-db-autosync-disable= (turn off)
 
 ** Building Cache DB
 
 In v2, there is only one function to use: =org-roam-db-sync=. It is called
-within =org-roam-setup=. ~org-roam-setup~ ensures that the database is always in
+within =org-roam-db-autosync-mode=. ~org-roam-db-autosync-mode~ ensures that the database is always in
 sync with your notes.
 
 There is no more customization option on when the database is updated. V2 is
