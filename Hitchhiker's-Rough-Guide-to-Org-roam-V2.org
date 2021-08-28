@@ -311,8 +311,7 @@ Use this snippet to achieve this:
        title))
     )
 
-  (setq org-roam-node-display-template "${hierarchy:*}
-  ${tags:20}")
+  (setq org-roam-node-display-template "${hierarchy:*} ${tags:20}")
 
 #+end_src
 
