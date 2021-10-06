@@ -184,7 +184,7 @@ You should see your list of notes.
 
 If you get a "selecting deleted buffer" error disable the global-git-gutter+-mode. 
 
-If you have never used Org-ID in Emacs, you might get an errer with a message: “org-id-add-location: Wrong type argument: hash-table-p, nil”. In this case, call =M-x org-id-update-id-locations= before the wizard.
+If you have never used Org-ID in Emacs, you might get an error with a message: “org-id-add-location: Wrong type argument: hash-table-p, nil”. In this case, call =M-x org-id-update-id-locations= before the wizard.
 
 Once you have confirmed that everything is working correctly, you can add ~(setq
 org-roam-v2-ack t)~ to your init file.
