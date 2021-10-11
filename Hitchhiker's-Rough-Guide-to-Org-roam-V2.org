@@ -28,10 +28,11 @@ generate IDs; or alternatively, you can manually type an ID.
 
 ** =org-roam-mode= is no longer a global minor mode
 
-=org-roam-mode= is no longer a global minor mode to activate Org-roam. To turn
-on/off Org-roam, use:
+=org-roam-mode= is no longer a global minor mode to activate Org-roam.  *Be sure to remove any invocations of =org-roam-mode= in your =init.el= file, otherwise this can cause emacs-daemon to mysteriously hang.*
+
+To turn  on/off Org-roam, use:
 - =org-roam-db-autosync-mode= (turn  on)
--  =org-roam-db-autosync-disable= (turn off)
+- =org-roam-db-autosync-disable= (turn off)
 
 ** Building Cache DB
 
