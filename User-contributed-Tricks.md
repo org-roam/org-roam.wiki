@@ -13,7 +13,7 @@ Then the :head entry for the template changes to
 
 So long as `Time-stamp: <>` appears in the first 8 lines of the entry, it will be updated on save.
 
-# Modification time in `org-roam-node-find` ([@minad](https://github.com/minad/))
+# Modification time annotation in `org-roam-node-find` ([@minad](https://github.com/minad/))
 
 For each node we can show the modification time with [Marginalia](https://github.com/minad/marginalia).
 
