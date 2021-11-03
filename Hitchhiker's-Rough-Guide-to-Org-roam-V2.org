@@ -388,7 +388,7 @@ For example, to use dashes rather than underscores in your slugs:
 
 You should place this in your =init.el= somewhere that is evaluated after org-roam has been loaded.
 
-For more discussion, see [[https://github.com/org-roam/org-roam/pull/1544][#1544]].\
+For more discussion, see [[https://github.com/org-roam/org-roam/pull/1544][#1544]].
 
 ** Run =org-roam-db-sync= when Emacs is idle
 
