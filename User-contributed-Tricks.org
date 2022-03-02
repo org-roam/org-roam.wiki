@@ -228,3 +228,38 @@ Referece: `auto-save-visited-mode'"
            my/auto-org-roam-db-sync--timer-interval :repeat
            #'org-roam-db-sync))))
 #+end_src
+
+* Overwriting =org-roam--get-titles= for tag filtering ([[https://github.com/jeremyf][@jeremyf]])
+
+I've been working at establighin "contexts".  Namely set a list of tags that are my "global filter" while taking notes.  The modification pairs with the [[https://codeberg.org/takeonrules/dotemacs/src/branch/main/emacs.d/knowledge-management-config.org#headline-4][Org-Roam configuration and "enhancements" from Jeremy Friesen's dotemacs]].
+
+#+begin_src emacs-lisp
+(cl-defun org-roam--get-titles (&key (tag-list (list)))
+  "Return all distinct titles and aliases in the Org-roam database.
+
+  When given a TAG-LIST select only titles that are associated with *all* of the given tags."
+  (if (and tag-list (> (length tag-list) 0))
+      (let ((tag-vector (seq--into-vector tag-list))
+	    (count (length tag-list)))
+	(mapcar #'car (org-roam-db-query
+		       [:select :distinct title :from nodes
+				:where (in id
+					   [:select node_id
+						    :from tags
+						    :where (in tag $v1)
+						    :group :by node_id
+						    :having (>= (funcall count node_id) $s2)])
+				:union :select :distinct alias :from aliases
+				:where (in node_id
+					   [:select node_id
+						    :from tags
+						    :where (in tag $v3)
+						    :group :by node_id
+						    :having (>= (funcall count node_id) $s4)])]
+		       ;; Note: I tried re-using $v1 and $s2 for the alias, but
+		       ;; that resulted in hitting a grinding halt.
+		       tag-vector count tag-vector count)))
+    (mapcar #'car (org-roam-db-query
+		   [:select :distinct title :from nodes
+			    :union :select alias :from aliases]))))
+#+end_src
