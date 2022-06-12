@@ -1,7 +1,7 @@
 * Timestamp on Save ([[https://github.com/alanz][@alanz]])
 
 In your emacs configuration, add:
-i
+
 #+begin_src emacs-lisp
 (require 'time-stamp)
 (add-hook 'write-file-functions 'time-stamp) ; update when saving
