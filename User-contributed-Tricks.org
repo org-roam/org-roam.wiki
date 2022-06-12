@@ -58,7 +58,7 @@ like to hide it. The following snippets allows just that.
     (org-hide-properties)))
 
 ;; call org-hide-properties after inserting a new node
-(add-hook 'org-roam-post-node-insert-hook '(lambda (_ _) (org-hide-properties)))
+(add-hook 'org-roam-post-node-insert-hook #'(lambda (_ _) (org-hide-properties)))
 #+end_src
 
 * Showing the number of backlinks for each node in ~org-roam-node-find~
