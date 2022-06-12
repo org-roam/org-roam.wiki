@@ -1,7 +1,7 @@
 * Timestamp on Save ([[https://github.com/alanz][@alanz]])
 
 In your emacs configuration, add:
-
+i
 #+begin_src emacs-lisp
 (require 'time-stamp)
 (add-hook 'write-file-functions 'time-stamp) ; update when saving
@@ -56,6 +56,9 @@ like to hide it. The following snippets allows just that.
   (if (eq (get 'org-toggle-properties-hide-state 'state) 'hidden)
       (org-show-properties)
     (org-hide-properties)))
+
+;; call org-hide-properties after inserting a new node
+(add-hook 'org-roam-post-node-insert-hook '(lambda (_ _) (org-hide-properties)))
 #+end_src
 
 * Showing the number of backlinks for each node in ~org-roam-node-find~
