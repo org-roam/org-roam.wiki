@@ -69,7 +69,7 @@ like to hide it. The following snippets allows just that.
 #+begin_src emacs-lisp
 (cl-defmethod org-roam-node-directories ((node org-roam-node))
   (if-let ((dirs (file-name-directory (file-relative-name (org-roam-node-file node) org-roam-directory))))
-      (format "(%s)" (car (f-split dirs)))
+      (format "(%s)" (car (split-string dirs "/")))
     ""))
 
 (cl-defmethod org-roam-node-backlinkscount ((node org-roam-node))
