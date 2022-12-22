@@ -102,6 +102,12 @@ buffer:
 (define-key org-roam-mode-map [mouse-1] #'org-roam-visit-thing)
 #+end_src
 
+If ~org-roam-visit-thing~ does not work for you, this below might:
+
+#+begin_src emacs-lisp
+(define-key org-roam-mode-map [mouse-1] #'org-roam-preview-visit)
+#+end_src
+
 ** Capture templates
 
 V2 has overhauled and upgraded the template system. Please refer to the default
