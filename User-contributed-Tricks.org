@@ -281,6 +281,8 @@ A couple of notes on how it should work and limitations:
 
 - You can use this command to exclude nodes in directories. To do this, you can pass universal-argument. This is done with `C-u M-x <command-name>` by default. Again your Emacs may be customized differently
 
+- So for each session one has to repeat the same keystrokes to enter the excluded/included dirs when searching for the relevant nodes. There is a convenient way to reduce that by pressing M-p/n this will bring up the history forward or backward, emacs shines in these details.
+
 #+begin_src emacs-lisp
   (defun my/org-roam-node-find-in-selected-dirs (&optional exclude)
     "Show list of `org-roam-node-find' only in selected directories.
