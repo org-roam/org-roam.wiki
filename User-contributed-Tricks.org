@@ -266,3 +266,56 @@ I've been working at establighin "contexts".  Namely set a list of tags that are
 		   [:select :distinct title :from nodes
 			    :union :select alias :from aliases]))))
 #+end_src
+
+* Filter ~org-roam-node-find~ by subdirectories (include or exclude)
+
+Original discussion in [[https://org-roam.discourse.group/t/how-to-toggle-the-appearance-of-domain-a-rather-than-b-in-org-roam-node-find-completion-interface/2984/11][Discourse]]
+
+A couple of notes on how it should work and limitations:
+
+- You will need to manually maintain the list of subdirectories directly in the code; see where it is done close to the top `(list "dirA" "dirB" "dirC")
+
+- These subdirectories need to be relative to `org-roam-directory` -- "dirA" is directly under `org-roam-directory`. If you want to specify a farther descendant, I think you can do "sub/sub/sub-directory" and so on, but I only tested direct subdirectories (children)
+
+- In order to select multiple directories, once you select a directory e.g. by TAB, then you type "," -- that should be Emacs default.  The exact key to press may be different depending on your completion (Vertico, Ivy, etc.). It may be already customized differently on your end
+
+- You can use this command to exclude nodes in directories. To do this, you can pass universal-argument. This is done with `C-u M-x <command-name>` by default. Again your Emacs may be customized differently
+
+#+begin_src emacs-lisp
+  (defun my/org-roam-node-find-in-selected-dirs (&optional exclude)
+    "Show list of `org-roam-node-find' only in selected directories.
+  You can pass EXCLUDE to exclude files in the selected directories
+  with using `universal-argument' (\\[universal-argument]).
+
+  This command assumes that the subdirectories in the list are
+  relative to `org-roam-directory`.
+
+  Directly change the list in the program."
+    (interactive "P")
+    (let* ((dirs-selected (completing-read-multiple "Select dir(s): "
+                                           (list "dirA" "dirB" "dirC")))
+           (abs-dir-names (mapcar (lambda (dir)
+                                    (expand-file-name dir org-roam-directory))
+                                  dirs-selected)))
+      (org-roam-node-find
+       nil nil
+       (lambda (node)
+         (let ((file (org-roam-node-file node))
+               (result nil))
+           (dolist (dir abs-dir-names result)
+             ;; Ensure to do all the dirs in
+             ;; abs-dir-names, but once result is t,
+             ;; don't override it.
+             (unless result
+               ;; `file-in-directory-p' seems work to when the file is
+               ;; directly under the directory. It returns nil when the
+               ;; file is a farther descendant. `string-prefix-p' can be
+               ;; used instead if both dir and file are absolute file
+               ;; names, and see if file is a farther descendant of dir
+               (setq result (string-prefix-p dir file))))
+           ;; When exclude, the result needs to be reversed: t->nil,
+           ;; nil->t Note `not' is not suitable because nil returns nil.
+           (when exclude
+             (if result (setq result nil) (setq result t)))
+           result)))))
+#+end_src
